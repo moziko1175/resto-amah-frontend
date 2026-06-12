@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Sistem pesanan online Resto Amah - pesan cepat dan mudah.">
+    <title>Sistem Pesanan Resto Amah</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow-sm">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="#">Resto Amah</a>
+            <a href="admin.html" class="btn btn-warning btn-sm fw-bold">Admin Panel</a>
+        </div>
+    </nav>
+
+    <div class="container mt-4 mb-5">
+        
+        <div class="card shadow-sm mb-4 border-0">
+            <div class="card-body bg-white rounded">
+                <h6 class="card-title text-secondary mb-3">Informasi Pelanggan</h6>
+                <label for="nama-pelanggan" class="form-label visually-hidden">Nama Pelanggan</label>
+                <input type="text" id="nama-pelanggan" class="form-control form-control-lg" placeholder="Siapa nama Anda?" aria-label="Nama Pelanggan">
+            </div>
+        </div>
+
+        <h5 class="mb-3 fw-bold">Menu Hari Ini</h5>
+        <div id="wadah-menu" class="row g-3 mb-4">
+            </div>
+
+        <div class="card shadow-sm border-0 border-top border-primary border-4">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <span class="fs-5 fw-bold text-secondary">Total Bayar:</span>
+                    <span class="fs-4 fw-bold text-danger">Rp <span id="total-harga">0</span></span>
+                </div>
+                <button class="btn btn-success btn-lg w-100 fw-bold" onclick="prosesCheckout()">Pesan Lewat WhatsApp</button>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="assets/js/main.js"></script>
+</body>
+</html>

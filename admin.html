@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Panel admin Resto Amah - kelola menu dan transaksi.">
+    <title>Admin - Resto Amah</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+    <div id="halaman-login" class="container mt-5" style="max-width: 400px;">
+        <div class="card shadow-sm border-0">
+            <div class="card-header bg-dark text-white text-center fw-bold">
+                Kunci Akses Admin
+            </div>
+            <div class="card-body">
+                <div class="mb-3">
+                    <label class="form-label">Username</label>
+                    <input type="text" id="input-username" class="form-control">
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Password</label>
+                    <input type="password" id="input-password" class="form-control">
+                </div>
+                <button onclick="cekLogin()" class="btn btn-primary w-100 fw-bold">Masuk</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="halaman-admin" style="display: none;">
+        
+        <nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm">
+            <div class="container">
+                <a class="navbar-brand fw-bold" href="#">Admin Panel - Resto Amah</a>
+                <a href="index.html" class="btn btn-outline-light btn-sm fw-bold">Kembali ke Toko</a>
+            </div>
+        </nav>
+
+        <div class="container mt-4 mb-5">
+            <div class="row">
+                
+                <div class="col-md-4">
+                    <div class="card shadow-sm mb-4">
+                        <div class="card-header bg-primary text-white fw-bold">Detail Menu</div>
+                        <div class="card-body">
+                            <form id="form-detail-menu">
+                                <input type="hidden" id="input-id">
+                                
+                                <div class="mb-3">
+                                    <label class="form-label">Nama Menu</label>
+                                    <input type="text" id="input-nama" class="form-control" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Harga (Rp)</label>
+                                    <input type="number" id="input-harga" class="form-control" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Status</label>
+                                    <select id="input-status" class="form-select">
+                                        <option value="true">Tersedia</option>
+                                        <option value="false">Habis</option>
+                                    </select>
+                                </div>
+                                <button type="submit" class="btn btn-primary w-100 fw-bold mb-2">Simpan Menu</button>
+                                <button type="button" class="btn btn-outline-secondary w-100 fw-bold" onclick="resetForm()">Batal / Buat Baru</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-8">
+                    <div class="card shadow-sm mb-4">
+                        <div class="card-header bg-success text-white fw-bold">Daftar Menu</div>
+                        <div class="card-body p-0">
+                            <table class="table table-striped m-0">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Nama Menu</th>
+                                        <th>Harga</th>
+                                        <th>Status</th>
+                                        <th>Aksi</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tabel-menu">
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card shadow-sm">
+                <div class="card-header bg-warning fw-bold d-flex justify-content-between align-items-center">
+                    <span>Riwayat Transaksi</span>
+                    <select id="filter-waktu" class="form-select form-select-sm w-auto" onchange="renderTransaksi()">
+                        <option value="semua">Semua Waktu</option>
+                        <option value="hari_ini">Hari Ini</option>
+                        <option value="minggu_ini">7 Hari Terakhir</option>
+                        <option value="bulan_ini">Bulan Ini</option>
+                        <option value="tahun_ini">Tahun Ini</option>
+                    </select>
+                </div>
+                <div class="card-body p-0">
+                    <table class="table table-striped m-0">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Waktu Pesanan</th>
+                                <th>Nama Pelanggan</th>
+                                <th>Total Belanja</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabel-transaksi">
+                        </tbody>
+                        <tfoot class="table-dark">
+                            <tr>
+                                <td colspan="3" class="text-end fw-bold">TOTAL PENDAPATAN:</td>
+                                <td class="fw-bold text-success fs-5">Rp <span id="total-pendapatan">0</span></td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="assets/js/admin.js"></script>
+</body>
+</html>
